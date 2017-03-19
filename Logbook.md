@@ -1,0 +1,27 @@
+# Week 3 (06.03 - 12.03)
+
+**06.03:** First contact by e-mail with Jean-Frederic Clere @ Red Hat. He gave us the task to look into Tomcat's clustering/session management functionality until we all meet next week.
+
+(10h) We tried running 2 Tomcat instances using QEMU/KVM and looked at the [documentation](https://tomcat.apache.org/tomcat-8.0-doc/cluster-howto.html). What we learned:
+- By default, Tomcat session replication uses DeltaManager
+  - Other instances are hardcoded in configuration file, or discovered using multicast
+  - Works under the assumption that the instances are on a secure, trusted network
+- Other option is PersistanceManager
+  - Stores data in filesystem or JDBC-enable DBMS
+
+Further research showed that solutions external to Tomcat are possible:
+- The Spring Framework has its own session management features
+  - Can store data in a distributed store (support for Redis, Hazelcast, ...)
+- Others:
+  - https://github.com/wildfly-clustering/wildfly-clustering-tomcat
+  - https://github.com/d0k1/infinispan.tomcat
+
+# Week 4 (13.03 - 19.03)
+
+**13.03**: (5h) Meeting with Jean-Frederic Clere in Neuchâtel. Got more details about the goal of the project and started working on our workplan.
+
+**14.03**: (8h) Prepare slides for initial presentation
+
+**16.03**: (2h) Meeting with Jean-Frederic Clere in Neuchâtel to rehearse our presentation, received tips to improve it.
+
+# Week 5 (20.03 - 26.03)
