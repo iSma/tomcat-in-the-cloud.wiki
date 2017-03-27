@@ -25,3 +25,9 @@ Further research showed that solutions external to Tomcat are possible:
 **16.03**: (2h) Meeting with Jean-Frederic Clere in Neuchâtel to rehearse our presentation, received tips to improve it.
 
 # Week 5 (20.03 - 26.03)
+
+**20.03**: (4h) Improve our presentation by including the advices from Jean-Frederic Clere.
+
+**21.03**: Initial presentation at the University of Neuchatel.
+
+**23.03**: (5h) Write the initial plan.
