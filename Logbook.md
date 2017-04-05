@@ -31,3 +31,10 @@ Further research showed that solutions external to Tomcat are possible:
 **21.03**: Initial presentation at the University of Neuchatel.
 
 **23.03**: (5h) Write the initial plan.
+
+# Week 6 (27.03 - 1.04)
+
+We deployed a small cluster with 2 tomcat instances and 1 nginx server as load balancer with docker.
+We implemented a ligth web jsp application that return informations about session data (server ip, session id, request counter) and deploy it on the cluster.
+
+# Week 7 (2.04 - 8.04)
