@@ -34,6 +34,9 @@ Further research showed that solutions external to Tomcat are possible:
 
 # Week 6 (27.03 - 1.04)
 
-**28.04**: We deployed a small cluster with 2 tomcat instances and 1 nginx server as load balancer with docker. Then we implemented a ligth web jsp application that return informations about session data (server ip, session id, request counter) and deploy it on the cluster. It uses the out of the box tomcat session replication solution ( DeltaManager) and it worked.
+**28.04**: We deployed a small cluster with 2 tomcat instances and 1 nginx server as load balancer with docker. Then we implemented a ligth web jsp application that return informations about session data (server ip, session id, request counter) and deploy it on the cluster. It uses the out of the box tomcat session replication solution (DeltaManager) and it worked.
+
+We also tried writing a similar app using Spring Boot, but there seems to be no way of configuring the embedded Tomcat to use DeltaManager (the class isn't included in Spring Boot's dependencies). Only "StandardManager" is available, which offers no replication support.
 
 # Week 7 (2.04 - 8.04)
+**04.04**: To use DeltaManager, simply add `org.apache.tomcat:tomcat-catalina-ha` as Maven dependency. This doesn't work as-is; more configuration is needed (see [Stackoverflow](https://stackoverflow.com/questions/33623311/how-to-setup-a-spring-boot-application-with-embedded-tomcat-session-clustering)).
