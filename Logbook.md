@@ -42,7 +42,7 @@ We also tried writing a similar app using Spring Boot, but there seems to be no 
 
 **04.04**: To use DeltaManager, simply add `org.apache.tomcat:tomcat-catalina-ha` as Maven dependency. This doesn't work as-is; more configuration is needed (see [Stackoverflow](https://stackoverflow.com/questions/33623311/how-to-setup-a-spring-boot-application-with-embedded-tomcat-session-clustering)).
 
-**6.04**: We looked into the sourcecode of the Deltamanage to understand how to programmatically configure the tomcat embedded in Spring Boot.
+**6.04**: We looked into the sourcecode of the DeltaManager to understand how to programmatically configure the tomcat embedded in Spring Boot.
 
 # Week 8 (10.04 - 16.04)
 
