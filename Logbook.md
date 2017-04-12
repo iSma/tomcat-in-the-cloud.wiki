@@ -42,7 +42,7 @@ We also tried writing a similar app using Spring Boot, but there seems to be no 
 
 **04.04**:  (4h) To use DeltaManager, simply add `org.apache.tomcat:tomcat-catalina-ha` as Maven dependency. This doesn't work as-is; more configuration is needed (see [Stackoverflow](https://stackoverflow.com/questions/33623311/how-to-setup-a-spring-boot-application-with-embedded-tomcat-session-clustering)).
 
-**6.04**: (6h) We looked further into the previous problem, hoping to find a more idiomatic (and elegant) way to solve the problem. We also studied Tomcat's clustering source code to understand the mechanisms better
+**6.04**: (6h) We looked further into the previous problem, hoping to find a more idiomatic (and elegant) way to solve the problem. We also studied Tomcat's clustering source code to understand the mechanisms better. Asked Jean-Frederic Clere for advice by e-mail.
 
 # Week 8 (10.04 - 16.04)
 
