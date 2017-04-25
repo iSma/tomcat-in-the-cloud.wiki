@@ -48,3 +48,8 @@ We also tried writing a similar app using Spring Boot, but there seems to be no 
 
 **12.04**: (8h) We finally managed to have a working cluster with Spring Boot with the DeltaManager, by hardcoding the addresses of the nodes of the cluster. But during the process we realized that configuring a Spring Boot application to use a custom session manager is more difficult than expected.
 Then we looked on how to create an application with an embedded Tomcat (without Spring Boot), based on a code experiment by Jean-Frederic Clere. We tried this method with our own JSP application, the session replication did not work out of the box but we think that the configuration without Spring Boot will be easier that way.
+
+# Week 9 (17.04 - 23.04)
+
+**13.04**: We found some solution to have the session replication working with an embedded Tomcat (without Spring Boot) with the DeltaManager, with the node addresses harcoded in the config and also with multicasting. In parallel, we also looked at how deploying our testing apps on Minishift.
+For the Spring Boot app we found a solution by using a S2i docker image made for Spring Boot application (https://hub.docker.com/r/codecentric/springboot-maven3-centos/).
