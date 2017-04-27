@@ -61,7 +61,7 @@
 
 *** Run docker registry
     #+BEGIN_SRC bash
-    oadm registry
+    oadm registry --config=$MY_CONFIG/master/admin.kubeconfig --credentials=$MY_CONFIG/master/openshift-registry.kubeconfig
     #+END_SRC
 
 
