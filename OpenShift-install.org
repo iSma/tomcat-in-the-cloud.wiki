@@ -1,0 +1,76 @@
+* Openshift install (on CentOS 7)
+** Install dependencies
+   #+BEGIN_SRC bash
+   yum makecache fast
+   yum update
+   yum install wget git net-tools bind-utils iptables-services bridge-utils bash-completion origin-clients
+   yum install centos-release-openshift-origin  docker
+   yum install origin
+   #+END_SRC
+
+** Configure docker
+   Edit =/etc/sysconfig/docker= file and add =--insecure-registry 172.30.0.0/16= to the =OPTIONS= parameter.
+
+   #+BEGIN_SRC bash
+   systemctl enable docker
+   systemctl start docker
+   #+END_SRC
+
+** Master
+*** Generate config
+    #+BEGIN_SRC bash
+    openshift start --public-master=$SERVER_IP --write-config=$MY_CONFIG
+    #+END_SRC
+
+*** Create htpasswd auth file
+    #+BEGIN_SRC bash
+    htpasswd -c $MY_CONFIG/master/users.htpasswd $USER_NAME
+    #+END_SRC
+
+*** Setup password auth:
+    Edit =$MY_CONFIG/master/master-config.yaml=, replace identityProviders (name, kind, file):
+    #+BEGIN_SRC conf
+    identityProviders:
+    - challenge: true
+      login: true
+      mappingMethod: claim
+      name: htpasswd
+      provider:
+        apiVersion: v1
+        kind: HTPasswdPasswordIdentityProvider
+        file: $MY_CONFIG/master/users.htpasswd
+    #+END_SRC
+
+*** Run openshift master
+    #+BEGIN_SRC bash
+    export CURL_CA_BUNDLE=$MY_CONFIG/master/ca.crt
+    export KUBECONFIG=$MY_CONFIG/master/admin.kubeconfig
+    openshift start master --config=$MY_CONFIG/master/master-config.yaml
+    #+END_SRC
+
+*** Start node
+    #+BEGIN_SRC bash
+    openshift start node --config=$MY_CONFIG/node-$NODE_NAME/node-config.yaml
+    #+END_SRC
+
+*** Log in as admin
+    #+BEGIN_SRC bash
+    oc login -u system:admin
+    oc get nodes
+    #+END_SRC
+
+** Node
+
+*** Copy node config from master (=$MY_CONFIG/node-$NODE_NAME/node-config.yaml=)
+
+**** TODO Check what needs to be copied
+     Probably just =server.{crt,key}=, the rest can be regenerated.
+
+*** Rename folder to another =$NODE_NAME=
+
+*** Change =node-config.yaml=: change =nodeName=
+
+*** Start node
+    #+BEGIN_SRC bash
+    openshift start node --config=$MY_CONFIG/node-$NODE_NAME/node-config.yaml
+    #+END_SRC
