@@ -51,5 +51,13 @@ Then we looked on how to create an application with an embedded Tomcat (without 
 
 # Week 9 (17.04 - 23.04)
 
-**13.04**: We found some solution to have the session replication working with an embedded Tomcat (without Spring Boot) with the DeltaManager, with the node addresses harcoded in the config and also with multicasting. In parallel, we also looked at how deploying our testing apps on Minishift.
+**21.04**: (8h) We found some solution to have the session replication working with an embedded Tomcat (without Spring Boot) with the DeltaManager, with the node addresses harcoded in the config and also with multicasting. In parallel, we also looked at how deploying our testing apps on Minishift.
 For the Spring Boot app we found a solution by using a S2i docker image made for Spring Boot application (https://hub.docker.com/r/codecentric/springboot-maven3-centos/).
+
+**23.04** (3h) Looked into Tomcat's source code to find leads on how to integrate a new solution. Tomcat's architecture seems very complex, we'll have to study it in more detail.
+Also, we weren't sure how to inject configuration inside OpenShift containers and found [ConfigMap](https://docs.openshift.org/latest/dev_guide/configmaps.html).
+
+# Week 10 (24.04 - 30.04)
+
+**26.04**: (8h) We tried setting up an OpenShift cluster, with 2 nodes (on 2 different machines). A short guide summarizing the steps we took to get a working installation con be found here: [OpenShift install](https://github.com/iSma/tomcat-in-the-cloud/wiki/OpenShift-install).
+The only problem is that applications can't be  deployed (all deployments end in errors). This is something we'll look into another time.
