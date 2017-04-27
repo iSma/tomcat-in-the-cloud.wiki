@@ -59,6 +59,12 @@
     oc get nodes
     #+END_SRC
 
+*** Run docker registry
+    #+BEGIN_SRC bash
+    oadm registry
+    #+END_SRC
+
+
 ** Node
 
 *** Copy node config from master (=$MY_CONFIG/node-$NODE_NAME/node-config.yaml=)
