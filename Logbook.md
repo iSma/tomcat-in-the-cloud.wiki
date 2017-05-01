@@ -61,3 +61,23 @@ Also, we weren't sure how to inject configuration inside OpenShift containers an
 
 **26.04**: (8h) We tried setting up an OpenShift cluster, with 2 nodes (on 2 different machines). A short guide summarizing the steps we took to get a working installation con be found here: [OpenShift install](https://github.com/iSma/tomcat-in-the-cloud/wiki/OpenShift-install).
 The only problem is that applications can't be  deployed (all deployments end in errors). This is something we'll look into another time.
+
+**27.04**: (8h) Looked into some existing solutions based on Infinispan:
+- https://github.com/d0k1/infinispan.tomcat
+- https://github.com/zvrablik/tomcatInfinispanSessionManager/tree/master/tomcatDistributedSessionManager
+Same problem remains: how do Infinispan nodes know about each other? Default configuration uses multicast, but luckily, a solution exists for Kubernetes/OpenShift environments: https://github.com/jgroups-extras/jgroups-kubernetes (uses Kubernetes "Downward API").
+To test this out we built a new application, based on the embedded Tomcat example, with following additional features:
+
+- A global counter is stored in a shared cache. This counter is incremented on each request, and is shared among all nodes.
+- The value of this counter is returned with the JSON response (under "cache").
+- Every 2 seconds all nodes add an entry (identified by their IP address) to the cache.
+- A listener is attached to the cache, printing new and modified cache entries to standard output.
+
+Once finished, we tried deploying this application to MiniShift using fabric8, as this would be quicker and easier than building a Docker image by hand. It didn't work out, as Fabric8 refused to cooperate. After unsuccessfully trying out different configuration options and examples found online, we decided to abandon for the day.
+
+**28.04**: (3h) Meeting with Jean-Frederic Clere in Neuchâtel. We discussed our findings concerning as solution based on Infinispan. We finally decide to cut out the middleman and integrate the Kubernetes discovery protocol for JGroups directly into Tomcat (or use JGroups inside Tomcat, whichever is easier and carries fewer dependencies).
+While there, we also solved our problem concerning Fabric8 by switching to maven-shade instead of maven-assemble to build the JAR.
+But unfortunately, the Infinispan cache wasn't replicated as expected. There's probably more configuration involved.
+
+# Week 11 (01.05 - 07.04)
+**01.05**: (5h) Prepare midpoint presentation
