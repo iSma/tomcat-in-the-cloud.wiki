@@ -79,5 +79,10 @@ Once finished, we tried deploying this application to MiniShift using fabric8, a
 While there, we also solved our problem concerning Fabric8 by switching to maven-shade instead of maven-assemble to build the JAR.
 But unfortunately, the Infinispan cache wasn't replicated as expected. There's probably more configuration involved.
 
-# Week 11 (01.05 - 07.04)
+# Week 11 (01.05 - 07.05)
 **01.05**: (5h) Prepare midpoint presentation
+
+# Week 12 (08.05 - 15.05)
+**09.05**: (6h) We finally got the infinspan cluster working, we had a log saying that the cluster was enabled ( the issue was the lack of a resource environment variable OPENSHIFT_KUBE_PING_NAMESPACES. But the cache wasn't replicated, so the configuration wasn't totally working. We look a bit deeply into the kube ping implementation, it provides an API that let you discover the other pods of a Kubernetes cluster, we played with it a bit and were able to get all the IP of all the pods of the cluster, but the cache still didn't work.
+
+**12.05**: (6h) To get the configuration finally working we started by trying to enable the lowest level of logs possible, it took us times because all the dependencies weren't using the same logging library. And finally we realised the problem, one port of the pods wasn't correctly exposed. First, we exposed it in the pom.xml file, in the generator configuration of the maven fabric8 plugin but it was wrong. We had to create a "deployment.yml" and add in it the modification we wants. So with the help of this file we exposed the port 8888 and we were also able to specify the number of replicas we want for our deployment in Openshift.
