@@ -94,3 +94,12 @@ But unfortunately, the Infinispan cache wasn't replicated as expected. There's p
 
 # Week 15 (29.05-04.06)
 **02.06** (8h) Our KubeshipService implementation is now almost working: we extract all important information to construct API calls (host, project name, ...) from environment variables, make the calls and parse the resulting JSON, filter the result and extract the IP addresses of peer pods. We had some problems with the fact that the API calls happen over HTTPS (with a custom certificate), and that authentication is needed for some calls (through a token available in all pods in `/var/run/secrets/kubernetes.io/serviceaccount/token`). Instead of reinventing the wheel, we used code from KubePing to handle authenticated HTTPS requests. What is missing now is simply relaying these IP addresses to Tomcat, as well as improved error handling.
+
+**03.06** (6h) Continue working on testing the KubeshipService implementation. Refactor code at Jean-Frederic's request to allow a text file or other source of member IPs.
+
+# Week 16 (05.06-11.06)
+**06.06** (8h) We finished implementing the implementation of the KubeshipService and ran some tests and fixed some issues. We faced a major issue, the cluster master (the pod responsible to deliver session data for new pods ) wasn't correctly set at the creation of new pods. The problem was that the list of pods wasn't correctly ordered so the pod returned as the cluster master was the top of the list sorted alphabetically. We tried various solution but did not find the origin of the wrong sorting. 
+
+# Week 17 (12.06-18.06)
+**13.06** (6h) We went to the Red Hat office to met Jean-Frédéric to show him our progress. We also found the solution of our problem, the members were sorted by default using their alive time. As we did not set this value, the ordering was wrong. With the help of the Openshift API we were able to get the creation time of each pods and so compute and set the alive time of each member. Once this alive time was correctly set, we did not face the cluster master issue again.
+
