@@ -103,3 +103,4 @@ But unfortunately, the Infinispan cache wasn't replicated as expected. There's p
 # Week 17 (12.06-18.06)
 **13.06** (6h) We went to the Red Hat office to met Jean-Frédéric to show him our progress. We also found the solution of our problem, the members were sorted by default using their alive time. As we did not set this value, the ordering was wrong. With the help of the Openshift API we were able to get the creation time of each pods and so compute and set the alive time of each member. Once this alive time was correctly set, we did not face the cluster master issue again.
 
+**16.06** (10h) Working on final report & presentation
